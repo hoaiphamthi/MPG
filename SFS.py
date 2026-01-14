@@ -752,7 +752,7 @@ if __name__ == "__main__":
     df_all_with_avg['Steps'] = df_all_with_avg['Steps'].round(4)
 
     output_path = "results_SFS/SFS.csv"
-    df_all_with_avg.to_csv(output_path, index=False, na_rep='-')
+    df_all_with_avg.to_csv(output_path, index=True, na_rep='-')
     if choice == 1:
         print(f"\n===== AVERAGE OVER {n_runs} RUNS {data_name} =====")
     else:
