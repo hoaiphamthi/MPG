@@ -13,10 +13,10 @@ warnings.filterwarnings("ignore", message="delta_grad == 0.0")
 
 epsilon = 1e-6
 max_iters=50000
-n= 5000
+n= 60
 lam0 = n/2
-n_runs = 1
-display = True
+n_runs = 10
+display = False
 
 def plot_results(pg_res, mpg_res, gda_res, pgb_res,
                 pg_stop, mpg_stop, gda_stop, pgb_stop,
@@ -53,7 +53,9 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_function_value.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_function_value.pdf', bbox_inches='tight')
+        #plt.savefig(f'{save_path}_function_value.png', dpi=300, bbox_inches='tight')
+        filename = f"function_value_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -77,7 +79,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_step_size.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_step_size.pdf', bbox_inches='tight')
+        filename = f"step_size_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -102,7 +105,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_difference_norm.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_difference_norm.pdf', bbox_inches='tight')
+        filename = f"difference_norm_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -126,7 +130,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_function_value_time.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_function_value_time.pdf', bbox_inches='tight')
+        filename = f"function_value_time_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -150,7 +155,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_step_size_time.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_step_size_time.pdf', bbox_inches='tight')
+        filename = f"step_size_time_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -174,7 +180,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.yticks(fontsize=18)
     if save_path:
         #plt.savefig(f'{save_path}_difference_norm_time.png', dpi=300, bbox_inches='tight')
-        plt.savefig(f'{save_path}_difference_norm_time.pdf', bbox_inches='tight')
+        filename = f"difference_norm_time_run_{run}.pdf"
+        plt.savefig(os.path.join(save_path, filename), bbox_inches='tight')
         plt.show()
     plt.close()
 
@@ -559,7 +566,7 @@ if __name__ == "__main__":
             gda_res = results['GDA']
             pgb_res = results['PGB']
 
-            save_dir = f"results_synthetic/run_{run+1}"
+            save_dir = f"results_synthetic"
             os.makedirs(save_dir, exist_ok=True)
 
             plot_results(
@@ -593,7 +600,7 @@ if __name__ == "__main__":
     df_all_with_avg['Time (s)'] = df_all_with_avg['Time (s)'].round(4)
     df_all_with_avg['Steps'] = df_all_with_avg['Steps'].round(4)
 
-    output_path = "results_synthetic/synthetic.csv"
+    output_path = os.path.join("results_synthetic", f"synthetic_n={n}.csv")
     df_all_with_avg.to_csv(output_path, index=False, na_rep='-')
 
     print(f"\n===== AVERAGE OVER {n_runs} RUNS - n = {n} =====")
