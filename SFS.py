@@ -25,9 +25,7 @@ data_name = r"data\heart_DP.data"
 df = pd.read_csv(data_name, header=None)
 epsilon = 1e-6
 max_iters=50000
-choice = 1
 n_runs = 10
-n_input = 50  #if choice ==2
 display = True
 lam0 = 10
 
@@ -37,7 +35,7 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
                 pg_val, mpg_val, gda_val, pgb_val,
                 pg_steps, mpg_steps, gda_steps, pgb_steps,
                 eta0PG, eta1PG, eta0MPG, eta1MPG,
-                pg_times, mpg_times, gda_times,pgb_times,n,run,
+                pg_times, mpg_times, gda_times,pgb_times,run,
                 save_path=None):        
     eta0_PG = eta0PG
     eta1_PG = eta1PG
@@ -62,10 +60,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7) 
     plt.minorticks_off
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
+    plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
+
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -89,10 +85,6 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.ylabel(r'$\lambda_k$', fontsize=16)
     plt.legend(fontsize=16)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -118,10 +110,7 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.legend(fontsize=19)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
     plt.minorticks_off()
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
+    plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -146,10 +135,7 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
     plt.minorticks_off()
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
+    plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -174,10 +160,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
     plt.minorticks_off()
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
+    plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
+
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -202,10 +186,8 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
     plt.minorticks_off()
-    if choice == 1:
-        plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
-    else:
-        plt.title(f'SFS-random input - n = {n} - the {run}-th run',fontsize=16)
+    plt.title(f'SFS - {data_name} - the {run}-th run',fontsize=16)
+
     plt.xticks(fontsize=18)
     plt.yticks(fontsize=18)
     if save_path:
@@ -673,21 +655,16 @@ Q_adjusted = np.real(Q_adjusted)
 #==============================================================
 
 if __name__ == "__main__":
-    if choice == 1:
-        file_path = data_name
-        print("Row:", df.shape[0])
-        print("Column:", df.shape[1])
-        p = calculate_p_ig_vector(file_path)
-        Q = calculate_Q_matrix(file_path)
-        w, v = LA.eig(Q)
-        xi = -min(0, np.min(w))+1e-8
-        Q_adjusted = xi * np.eye(len(p)) + Q
-        Q = np.real(Q_adjusted)
-    else:
-        A = np.random.randn(n_input, n_input)
-        delta = 1e-3
-        Q = A.T @ A + delta * np.eye(n_input)
-        p = np.random.uniform(0.01, 10, n_input)
+    file_path = data_name
+    print("Row:", df.shape[0])
+    print("Column:", df.shape[1])
+    p = calculate_p_ig_vector(file_path)
+    Q = calculate_Q_matrix(file_path)
+    w, v = LA.eig(Q)
+    xi = -min(0, np.min(w))+1e-8
+    Q_adjusted = xi * np.eye(len(p)) + Q
+    Q = np.real(Q_adjusted)
+
 
     all_results = []
     for run in range(n_runs):
@@ -739,7 +716,7 @@ if __name__ == "__main__":
                 eta0PG=0.5, eta1PG=0.49, eta0MPG=0.5, eta1MPG=0.49,
                 pg_times=pg_res['times'], mpg_times=mpg_res['times'],
                 gda_times=gda_res['times'], pgb_times=pgb_res['times'],run = run+1,
-                n=n_input, save_path=save_dir
+                save_path=save_dir
             )
 
     df_all = pd.DataFrame(all_results)
@@ -758,16 +735,12 @@ if __name__ == "__main__":
     df_all_with_avg['Time (s)'] = df_all_with_avg['Time (s)'].round(4)
     df_all_with_avg['Steps'] = df_all_with_avg['Steps'].round(4)
 
-    if choice == 1:
-        base_name = os.path.splitext(os.path.basename(data_name))[0]
-        output_path = os.path.join("results_SFS", f"SFS_{base_name}.csv")
-    else:
-        output_path = os.path.join("results_SFS", f"SFS_n={n_input}.csv")
+    base_name = os.path.splitext(os.path.basename(data_name))[0]
+    output_path = os.path.join("results_SFS", f"SFS_{base_name}.csv")
+    
     df_all_with_avg.to_csv(output_path, index=False, na_rep='-')
-    if choice == 1:
-        print(f"\n===== AVERAGE OVER {n_runs} RUNS {data_name} =====")
-    else:
-        print(f"\n===== AVERAGE OVER {n_runs} RUNS -SFS - n = {n_input} =====")  
+
+    print(f"\n===== AVERAGE OVER {n_runs} RUNS {data_name} =====")
     print(df_mean.to_string(index=False,
             formatters={
                 'f(x_opt)': lambda x: f"{x:.10f}",
