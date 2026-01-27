@@ -26,7 +26,7 @@ df = pd.read_csv(data_name, header=None)
 epsilon = 1e-6
 max_iters=50000
 n_runs = 10
-display = True
+display = False
 lam0 = 10
 
 
@@ -448,32 +448,6 @@ def PGB(f, f_dx, x0, max_iters=max_iters, lambda0=lam0, beta=0.5, c=0.1,
         'iters': len(vals)-1
     }
 
-def solver(f,f_dx,f_hessian,x0, gtol=1e-8, xtol=1e-8, verbose=0):
-    n = len(x0)
-    e = np.ones(n)
-
-    f_grad = f_dx
-    f_hess = f_hessian
-
-    lin_con = LinearConstraint(e, [1], [1])
-
-    bnds = Bounds(0, 1)
-    w0 = x0
-
-    start_time = time.perf_counter()
-    res = minimize(
-        fun=f,
-        x0=w0,
-        jac=f_grad,
-        hess=f_hess,
-        method='trust-constr',
-        constraints=[lin_con],
-        bounds=bnds,
-        options={'verbose': verbose, 'gtol': gtol, 'xtol': xtol}
-    )
-    elapsed = time.perf_counter() - start_time
-
-    return res.fun, elapsed
 
 
 def f(x):
@@ -503,7 +477,6 @@ def get_exampleSFS(Q, p, m_iters=max_iters, e=epsilon):
     x0 = np.random.uniform(1, 3, size=n)
     x0 = (x0) / np.sum(x0)
     print("🔹 Running algorithms...")
-    solver_res = solver(f,f_dx,f_hess,x0)
     pgngd_res = PGNgd(f, f_dx, x0, max_iters=m_iters, epsilon=e)
     mpgngd_res = MPGNgd(f, f_dx, x0, max_iters=m_iters, epsilon=e)
     gda_res    = GDA(f, f_dx, x0, max_iters=m_iters, epsilon=e)
@@ -513,9 +486,7 @@ def get_exampleSFS(Q, p, m_iters=max_iters, e=epsilon):
         'PGNgd': pgngd_res,
         'MPGNgd': mpgngd_res,
         'GDA': gda_res,
-        'PGB': pgb_res,
-        'solver':solver_res
-
+        'PGB': pgb_res
     }
 
     return results

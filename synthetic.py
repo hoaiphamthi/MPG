@@ -440,32 +440,6 @@ def PGB(f, f_dx, x0, max_iters=max_iters, lambda0=lam0, beta=0.5, c=0.1,
         'times': times,
         'iters': len(vals)-1
     }
-def solver(f,f_dx,H,x0, gtol=1e-8, xtol=1e-8, verbose=0):
-    n = len(x0)
-    e = np.ones(n)
-
-    f_grad = f_dx
-    f_hess = H
-
-    lin_con = LinearConstraint(e, [n], [n])
-
-    bnds = Bounds(0, n)
-    w0 = x0
-
-    start_time = time.perf_counter()
-    res = minimize(
-        fun=f,
-        x0=w0,
-        jac=f_grad,
-        hess=f_hess,
-        method='trust-constr',
-        constraints=[lin_con],
-        bounds=bnds,
-        options={'verbose': verbose, 'gtol': gtol, 'xtol': xtol}
-    )
-    elapsed = time.perf_counter() - start_time
-
-    return res.fun, elapsed
 
 
 np.random.seed(0)
@@ -476,8 +450,8 @@ for i in range(2, n - (n % 2), 2):
     val = np.random.uniform(-1, 1)
     a[i] = val
     a[i + 1] = -val
-if n % 2 == 1:
-    a[-1] = 0
+# if n % 2 == 1:
+#     a[-1] = 0
 
 def f(x):
     x = np.ravel(x)
@@ -516,14 +490,12 @@ def get_exampleSynthetic(m_iters=max_iters, e=epsilon):
     mpgngd_res = MPGNgd(f, f_dx, x0, max_iters=m_iters, epsilon=e)
     gda_res    = GDA(f, f_dx, x0, max_iters=m_iters, epsilon=e)
     pgb_res    = PGB(f, f_dx, x0, max_iters=m_iters, epsilon=e)
-    solver_res = solver(f,f_dx,f_hessian,x0)
 
     results = {
         'PGNgd': pgngd_res,
         'MPGNgd': mpgngd_res,
         'GDA': gda_res,
-        'PGB': pgb_res,
-        'solver': solver_res
+        'PGB': pgb_res
     }
 
     return results
