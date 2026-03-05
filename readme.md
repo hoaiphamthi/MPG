@@ -6,8 +6,8 @@ Solving Quasiconvex Programming with Applications" by Pham Thi Hoai and Nguyen D
 
 
 ##  Project Structure
-├── SFS.py                     # SFS experiment on real datasets (Example 1)
-├── synthetic.py               # Synthetic function optimization (Example 2)
+├── SFS.py                     # SFS experiment on real datasets (Example 1 in our manuscript)
+├── synthetic.py               # Synthetic function optimization (Example 2 in our manuscript)
 ├── data/                      # Folder containing dataset files (e.g., parkinsons_DP.data)
 ├── results_SFS/               # Output results and plots from SFS.py
 ├── results_synthetic/         # Output results and plots from synthetic.py
@@ -34,6 +34,7 @@ The following are the specific settings for each file.
 ### 2. **Run Synthetic Function Optimization** - `synthetic.py`
 - `n` is the number of dimensions of the problem.
 - The vector `a` in the objective function is randomly initialized. We also use `np.random.seed()` to keep the vector `a` consistent across runs for each corresponding `n`, and to allow the reproduction of the initial points `x0`.
+
 
 
 
