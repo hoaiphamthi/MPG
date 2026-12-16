@@ -56,7 +56,7 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.semilogy(np.array(pgb_val)-f_min, label='PGB',
                 linestyle='-', linewidth=4, marker=markers[3], markevery=10, markersize=10, color='yellow')
     plt.xlabel('Iterations', fontsize=16)
-    plt.ylabel(r'$f(x^k) - f_{\mathrm{\,best}}$', fontsize=16)
+    plt.ylabel(r'$f(x^k) - f_{\mathrm{best}}$', fontsize=16)
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7) 
     plt.minorticks_off
@@ -131,7 +131,7 @@ def plot_results(pg_res, mpg_res, gda_res, pgb_res,
     plt.semilogy(pgb_times, np.array(pgb_val)-f_min, label='PGB',
                  linestyle='-', linewidth=4, marker=markers[3], markevery=10, markersize=10,  color='yellow')
     plt.xlabel('Time (s)', fontsize=16)
-    plt.ylabel(r'$f(x^k) - f_{\mathrm{\,best}}$', fontsize=16)
+    plt.ylabel(r'$f(x^k) - f_{\mathrm{best}}$', fontsize=16)
     plt.legend(fontsize=20)
     plt.grid(True, which='major', linestyle='--', alpha=0.7)
     plt.minorticks_off()
